@@ -11,17 +11,18 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Russo+One&display=swap">
-<link rel="stylesheet" href="style.css?v=2.5">
+<link rel="stylesheet" href="style.css?v=2.7">
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="brand"><h1><button class="titlebtn" id="appTitle" type="button" aria-label="Info over BB">BB <span id="appVer">v2.5</span> <small class="copy">©26 Vipware</small></button></h1><button class="userbtn" id="userBtn" type="button" aria-label="Andere gebruiker kiezen"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span id="userName">Kies wie</span></button></div>
+    <div class="brand"><h1><button class="titlebtn" id="appTitle" type="button" aria-label="Info over BB">BB <span id="appVer">v2.7</span> <small class="copy">©26 Vipware</small></button></h1><button class="userbtn" id="userBtn" type="button" aria-label="Andere gebruiker kiezen"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span id="userName">Kies wie</span></button></div>
     <nav role="tablist">
       <button role="tab" aria-selected="true" data-view="bonnen"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="lbl">Bonnen</span><span class="badge" hidden></span></button>
       <button role="tab" aria-selected="false" data-view="statiegeld"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v3.5c0 .6-.3 1.1-.7 1.5C8 9 7 10.5 7 12.5V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-6.5c0-2-1-3.5-2.3-4.5-.4-.4-.7-.9-.7-1.5V3"/><path d="M7 14h10"/></svg><span class="lbl">Statiegeld</span><span class="badge" hidden></span></button>
       <button role="tab" aria-selected="false" data-view="cadeau"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8v13"/><path d="M12 8c-1.5-3-5-4-5.5-2S9 8 12 8zM12 8c1.5-3 5-4 5.5-2S15 8 12 8z"/></svg><span class="lbl">Cadeau</span><span class="badge" hidden></span></button>
       <button role="tab" aria-selected="false" data-view="reserveringen"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 15.5l2.3 2.3 4.7-4.6"/></svg><span class="lbl">Reserveringen</span><span class="badge" hidden></span></button>
+      <button role="tab" aria-selected="false" data-view="winkel"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span class="lbl">Winkel</span><span class="badge" hidden></span></button>
       <button role="tab" aria-selected="false" data-view="lijsten"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg><span class="lbl">Lijsten</span></button>
     </nav>
   </div>
@@ -47,6 +48,7 @@
         <h3>Statiegeld</h3><ul><li>Tik op <b>Scannen</b> en houd de streepjescode in het kader, of kies een foto. De verbeteraar haalt het nummer ook uit een scheve of vage foto.</li><li>BB leest bedrag, BonNr., datum en geldig tot; de rest komt in het memoveld.</li><li>Bij de kassa laat je de streepjescode groot zien. Vink <b>Gebruikt</b> aan als je hem hebt ingeleverd.</li><li>Standaard 3 maanden geldig; pas dat aan als er op de bon iets anders staat.</li></ul>
         <h3>Cadeau</h3><ul><li>Bewaar cadeaubonnen en tegoedbonnen met waarde, pincode, van wie je hem kreeg en een instructie (bijvoorbeeld: alleen online inwisselen).</li><li>Scan de streepjescode, kies een foto of typ het nummer over. Vink <b>Opgemaakt</b> aan als het tegoed op is.</li><li>Standaard 2 jaar geldig.</li></ul>
         <h3>Reserveringen</h3><ul><li>Leg vast: waar, datum en tijd, aantal personen, reserveringsnummer, op naam van, contact, aanbetaling en bijzonderheden.</li><li>Tik op <b>Typen</b>, of scan of fotografeer de bevestiging. BB vult in wat het herkent.</li><li><b>In agenda zetten</b> zet de reservering in je agenda, met een herinnering een dag en twee uur vooraf. Vink <b>Afgerond</b> aan als hij geweest is.</li></ul>
+        <h3>Winkel</h3><ul><li>De boodschappenlijst, overgenomen uit de Gezinsagenda. Typ wat er gehaald moet worden en tik op <b>+</b>, of tik op het streepjescode-icoon en scan een product: BB zoekt naam, merk, inhoud en foto op bij Open Food Facts.</li><li>Bij elk product staat de goedkoopste supermarkt. <b>Wat kost dit lijstje?</b> zet het totaal per supermarkt op een rij (AH, Jumbo, Lidl, PLUS, Dirk en meer); de prijzen komen van Checkjebon.nl en zijn een schatting.</li><li>Tik op een product om merk, inhoud en aantal aan te passen en de prijzen per supermarkt te zien (met link naar de webwinkel).</li><li>Vink af wat je in je mandje legt; met <b>Mandje leegmaken</b> ruim je het op. <b>Lijst delen</b> stuurt de lijst via WhatsApp of een andere app.</li></ul>
         <h3>Waarschuwingen</h3><ul><li>Verloopt statiegeld binnen 14 dagen, een cadeaubon binnen 30 dagen, of is er binnen 3 dagen een reservering, dan wordt de teller in het menu <b>rood</b> en staat er een waarschuwing bij Bonnen.</li><li><b>Meldingen aanzetten</b> geeft hooguit één melding per dag. <b>Herinnering in agenda</b> zet de vervaldatum in je agenda.</li></ul>
         <h3>Export en import</h3><ul><li>Onder Bonnen staat <b>Export en import</b>: alles met foto's naar Dropbox, Google Drive of een back-upbestand, en op een ander toestel weer ophalen.</li><li>Wat er al is, wordt niet dubbel toegevoegd.</li></ul>
         <h3>Verwijderen en privacy</h3><ul><li>Voordat BB iets verwijdert, vraagt het altijd: <b>Weet u het zeker?</b> Verwijderd is echt weg.</li><li>Alles staat alleen op dit toestel; er gaat niets naar een server, behalve wat je zelf deelt of exporteert. Maak dus af en toe een export als back-up.</li></ul>
@@ -59,6 +61,7 @@
         <h3>Deposits</h3><ul><li>Tap <b>Scan</b> and hold the barcode inside the frame, or pick a photo. The enhancer reads the number even from a tilted or blurry photo.</li><li>BB reads amount, receipt no., date and valid until; the rest goes into the memo field.</li><li>At the register, show the barcode full size. Check <b>Used</b> once you've handed it in.</li><li>Valid for 3 months by default; change it if the slip says otherwise.</li></ul>
         <h3>Gift cards</h3><ul><li>Keep gift cards and store credit with value, PIN, who gave it and instructions (for example: redeem online only).</li><li>Scan the barcode, pick a photo or type the number. Check <b>Used up</b> when the balance is gone.</li><li>Valid for 2 years by default.</li></ul>
         <h3>Reservations</h3><ul><li>Record where, date and time, number of people, reservation no., name on booking, contact, deposit and notes.</li><li>Tap <b>Type</b>, or scan or photograph the confirmation. BB fills in what it recognizes.</li><li><b>Add to calendar</b> adds it with a reminder one day and two hours before. Check <b>Done</b> once it has taken place.</li></ul>
+        <h3>Store</h3><ul><li>The shopping list, taken over from the Family Calendar. Type what needs to be bought and tap <b>+</b>, or tap the barcode icon and scan a product: BB looks up name, brand, size and photo on Open Food Facts.</li><li>Each product shows the cheapest supermarket. <b>What does this list cost?</b> lists the total per supermarket (AH, Jumbo, Lidl, PLUS, Dirk and more); prices come from Checkjebon.nl and are an estimate.</li><li>Tap a product to change brand, size and quantity and see the prices per supermarket (with a link to the web shop).</li><li>Check off what goes in your basket; <b>Empty basket</b> clears it. <b>Share list</b> sends the list via WhatsApp or another app.</li></ul>
         <h3>Warnings</h3><ul><li>When a deposit slip expires within 14 days, a gift card within 30 days, or a reservation is within 3 days, the menu counter turns <b>red</b> and a warning appears on Receipts.</li><li><b>Turn on notifications</b> gives at most one notification a day. <b>Add calendar reminder</b> puts the expiry date in your calendar.</li></ul>
         <h3>Export and import</h3><ul><li>Under Receipts you'll find <b>Export and import</b>: everything with photos to Dropbox, Google Drive or a backup file, and back on another device.</li><li>Items that are already there are not added twice.</li></ul>
         <h3>Deleting and privacy</h3><ul><li>Before BB deletes anything, it always asks: <b>Are you sure?</b> Deleted means gone for good.</li><li>Everything is stored only on this device; nothing goes to a server except what you share or export. So export now and then as a backup.</li></ul>
@@ -181,6 +184,10 @@
   <section id="view-cadetail" hidden></section>
   <section id="view-redetail" hidden></section>
 
+  <!-- WINKEL: boodschappenlijst met supermarktprijzen, inhoud wordt door winkel.js gemaakt -->
+  <section id="view-winkel" hidden></section>
+  <section id="view-wkdetail" hidden></section>
+
   <!-- LIJSTEN -->
   <section id="view-lijsten" hidden>
     <p class="hint">Projecten en passen horen bij de gebruiker die nu gekozen is. Kies rechtsboven een andere gebruiker om diens lijsten te zien.</p>
@@ -204,11 +211,12 @@
     <div class="btns"><button class="btn" value="no" id="askNo">Annuleren</button><button class="btn danger" value="yes" id="askYes">Ja, verwijderen</button></div>
   </form>
 </dialog>
-<script src="i18n.js?v=2.5"></script>
-<script src="config.js?v=2.5"></script>
-<script src="app.js?v=2.5"></script>
-<script src="sync.js?v=2.5"></script>
-<script src="scan.js?v=2.5"></script>
-<script src="vouchers.js?v=2.5"></script>
+<script src="i18n.js?v=2.7"></script>
+<script src="config.js?v=2.7"></script>
+<script src="app.js?v=2.7"></script>
+<script src="sync.js?v=2.7"></script>
+<script src="scan.js?v=2.7"></script>
+<script src="vouchers.js?v=2.7"></script>
+<script src="winkel.js?v=2.7"></script>
 </body>
 </html>

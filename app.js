@@ -1,7 +1,7 @@
 /* Bonnenbak — kassabonnen fotograferen, bewaren (IndexedDB op dit apparaat) en delen. */
 (() => {
   "use strict";
-  const VERSION = "2.5";
+  const VERSION = "2.7";
   document.getElementById("appVer").textContent = "v" + VERSION;
   const $ = (id) => document.getElementById(id);
   const state = { bonnen: [], lijsten: { gebruikers: [], per: {} }, user: "", alle: false, photo: null, current: null, urls: [] };
@@ -22,7 +22,7 @@
   const slug = (s) => (s || "onbekend").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   // ---------- storage (IndexedDB) ----------
-  const DB_NAME = "bonnenbak", DB_VERSION = 4;
+  const DB_NAME = "bonnenbak", DB_VERSION = 5;
   let dbp = null;
   function openDb() {
     if (dbp) return dbp;
@@ -35,6 +35,7 @@
         if (!db.objectStoreNames.contains("statiegeld")) db.createObjectStore("statiegeld", { keyPath: "id" });
         if (!db.objectStoreNames.contains("cadeau")) db.createObjectStore("cadeau", { keyPath: "id" });
         if (!db.objectStoreNames.contains("reserveringen")) db.createObjectStore("reserveringen", { keyPath: "id" });
+        if (!db.objectStoreNames.contains("winkel")) db.createObjectStore("winkel", { keyPath: "id" });
       };
       r.onsuccess = () => res(r.result);
       r.onerror = () => rej(r.error);
@@ -64,8 +65,8 @@
   }
 
   // ---------- views ----------
-  const VIEWS = ["info", "kies", "nieuw", "bonnen", "statiegeld", "cadeau", "reserveringen", "lijsten", "detail", "sgdetail", "cadetail", "redetail"];
-  const PARENT = { detail: "bonnen", nieuw: "bonnen", sgdetail: "statiegeld", cadetail: "cadeau", redetail: "reserveringen" };
+  const VIEWS = ["info", "kies", "nieuw", "bonnen", "statiegeld", "cadeau", "reserveringen", "winkel", "lijsten", "detail", "sgdetail", "cadetail", "redetail", "wkdetail"];
+  const PARENT = { detail: "bonnen", nieuw: "bonnen", sgdetail: "statiegeld", cadetail: "cadeau", redetail: "reserveringen", wkdetail: "winkel" };
   // "Weet u het zeker?" voordat er iets verwijderd wordt.
   function ask(text, yes) {
     const dlg = $("askDlg");

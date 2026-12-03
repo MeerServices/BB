@@ -230,3 +230,50 @@ nav button .lbl{overflow:visible;text-overflow:clip}
 .helpbox .fbbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .helpbox .fbbtns .btn{min-width:140px}
 .helpbox .copyline{padding:8px 16px 14px;text-align:center}
+
+/* ---------- Winkel (boodschappenlijst met supermarktprijzen) ---------- */
+#view-winkel,#view-wkdetail{gap:12px}
+
+form.wk-add{flex-direction:row;gap:6px}
+.wk-add input{flex:1}
+.wk-add .btn{padding:0 12px;flex:none;width:46px}
+.wk-list{display:grid;gap:6px}
+.wk-item{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;cursor:pointer}
+.wk-body{flex:1;min-width:0;display:grid;gap:1px}
+.wk-body b{overflow-wrap:anywhere}
+.wk-body small{font-size:12.5px;color:var(--muted)}
+.wk-body small.wk-best{color:#2e9e5b;font-weight:700}
+.wk-body small.wk-wie{font-weight:600}
+.wk-item.done b{text-decoration:line-through;color:var(--muted)}
+.wk-check{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;padding:0;cursor:pointer;color:var(--accent-ink)}
+.wk-check.on{background:var(--accent);border-color:var(--accent)}
+.wk-check .ic{width:16px;height:16px}
+.wk-foto{width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;flex:none}
+.wk-foto.big{width:72px;height:72px}
+.wk-head{display:flex;align-items:center;gap:12px}
+.wk-head h3{margin:0}
+.wk-qty{display:flex;align-items:center;gap:4px;flex:none}
+.wk-qty b{min-width:1.4em;text-align:center;font-variant-numeric:tabular-nums}
+.wk-qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+.wk-qty button .ic{width:16px;height:16px}
+.wk-sum{display:grid;gap:8px}
+.wk-fold{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.wk-fold > summary{cursor:pointer;font-weight:700}
+.wk-fold[open] > summary{margin-bottom:8px}
+.wk-fold .btns{margin-top:8px}
+.wk-totaal > summary{display:flex;align-items:center;gap:8px}
+.wk-totaal > summary .ic{width:18px;height:18px;flex:none;color:var(--accent)}
+.wk-tot-kort{margin-left:auto;font-weight:600;color:var(--muted);font-size:13px;white-space:nowrap}
+.wk-totaal[open] .wk-tot-kort{display:none}
+.shop-row{display:flex;align-items:center;gap:8px;border-radius:8px;padding:8px 10px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--bg);margin-top:6px}
+.shop-row b{min-width:5em}
+.shop-row > span:last-of-type{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.shop-row em{font-style:normal;font-size:12px;color:var(--muted)}
+.shop-row.best{box-shadow:inset 0 0 0 2px #2e9e5b}
+.shop-row.best em{color:#2e9e5b;font-weight:700}
+.shop-row .dot,.aanb .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.shop-row .prod{flex:1;min-width:0;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.shop-row.link .prod + span{margin-left:6px}
+#wkPrijzen h3{margin:0}
+.aanb{display:flex;flex-wrap:wrap;gap:6px}
+.aanb .btn{min-height:36px;padding:6px 12px;font-size:14px}
