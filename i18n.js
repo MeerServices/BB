@@ -128,6 +128,20 @@
     "Bijv. verplaatst naar een andere datum": "E.g. moved to another date", "Vul bij Anders een toelichting in.": "Please add a note for Other.",
     "Omzetten naar {x}": "Convert to {x}", "Ja, omzetten": "Yes, convert", "Deze {x} wordt een {y}. Vul daarna de gegevens aan.": "This {x} becomes a {y}. Then complete the details.",
     "Omgezet van {x} op {d}.": "Converted from {x} on {d}.", "Omzetten is mislukt.": "Converting failed.", "Controleer de datum en vul de gegevens aan.": "Check the date and complete the details.",
+    // winkel (boodschappenlijst)
+    "Wat moet er gehaald worden?": "What needs to be bought?", "Product toevoegen": "Add product", "Barcode scannen": "Scan barcode",
+    "Terug naar de lijst": "Back to the list", "Product": "Product", "Merk": "Brand", "Inhoud": "Size", "bijv. 1 l of 500 g": "e.g. 1 l or 500 g", "Aantal": "Quantity",
+    "Bewaren": "Save", "Van de lijst halen": "Remove from list", "In het mandje": "In the basket", "Terug op de lijst": "Back on the list", "bij": "at", "omgerekend": "converted",
+    "geen prijs gevonden": "no price found", "Minder": "Less", "Meer": "More", "De boodschappenlijst is leeg. Typ een product of scan een streepjescode.": "The shopping list is empty. Type a product or scan a barcode.",
+    "Mandje leegmaken": "Empty basket", "Supermarktprijzen laden… (eenmalig ongeveer 10 MB)": "Loading supermarket prices… (one-time, about 10 MB)",
+    "Prijzen konden niet worden geladen. Controleer je internet.": "Prices couldn't be loaded. Check your internet connection.", "Wat kost dit lijstje?": "What does this list cost?",
+    "goedkoopst": "cheapest", "Winkels met niet alles": "Stores without everything", "{n} van {m}": "{n} of {m}", "Aanbiedingen bekijken": "View offers", "Lijst delen": "Share list",
+    "Prijzen: Checkjebon.nl, bijgewerkt {d}. Een schatting: controleer in de winkel.": "Prices: Checkjebon.nl, updated {d}. An estimate: check in the store.",
+    "{x} van de lijst halen?": "Remove {x} from the list?", "1 product uit het mandje verwijderen?": "Remove 1 product from the basket?", "{n} producten uit het mandje verwijderen?": "Remove {n} products from the basket?",
+    "Leegmaken": "Empty", "Boodschappenlijst": "Shopping list", "Prijzen niet beschikbaar.": "Prices not available.", "Prijzen laden…": "Loading prices…", "Prijzen per supermarkt": "Prices per supermarket",
+    "omgerekend van {p}": "converted from {p}", "Geen prijzen gevonden. Probeer een andere of preciezere naam.": "No prices found. Try a different or more precise name.",
+    "Barcode {c}: product opzoeken…": "Barcode {c}: looking up product…", "Barcode {c} staat niet in Open Food Facts. Vul zelf de naam van het product in.": "Barcode {c} isn't in Open Food Facts. Please enter the product name yourself.",
+    "{x} staat op de lijst.": "{x} is on the list.", "De camera kon niet worden gestart.": "The camera couldn't be started.", "BB mag de camera niet gebruiken. Sta de camera toe in je browser.": "BB isn't allowed to use the camera. Allow the camera in your browser.",
   };
   // Teksten met getallen of namen erin.
   const PATTERNS = [
