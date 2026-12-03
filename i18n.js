@@ -122,6 +122,12 @@
     "Winkel of uitgever": "Store or issuer", "bijv. VVV, Bol, Intertoys": "e.g. Amazon, Target, Visa", "Ontvangen op": "Received on",
     "Nog geen cadeaubonnen. Tik op <b>Scannen</b> of <b>Typen</b> om je eerste cadeaubon toe te voegen.": "No gift cards yet. Tap <b>Scan</b> or <b>Type</b> to add your first gift card.",
     "Filter": "Filter", "Taal ": "Language",
+    "Afgehandeld": "Settled", "Afhandelen": "Settle", "Weer openzetten": "Reopen", "Reden": "Reason", "Toelichting": "Note",
+    "Reservering afhandelen": "Settle reservation", "Uitgevoerd": "Completed", "Geannuleerd": "Cancelled", "Vervallen": "Lapsed", "Ziekte": "Illness",
+    "Anders": "Other",
+    "Bijv. verplaatst naar een andere datum": "E.g. moved to another date", "Vul bij Anders een toelichting in.": "Please add a note for Other.",
+    "Omzetten naar {x}": "Convert to {x}", "Ja, omzetten": "Yes, convert", "Deze {x} wordt een {y}. Vul daarna de gegevens aan.": "This {x} becomes a {y}. Then complete the details.",
+    "Omgezet van {x} op {d}.": "Converted from {x} on {d}.", "Omzetten is mislukt.": "Converting failed.", "Controleer de datum en vul de gegevens aan.": "Check the date and complete the details.",
     // winkel (boodschappenlijst)
     "Wat moet er gehaald worden?": "What needs to be bought?", "Product toevoegen": "Add product", "Barcode scannen": "Scan barcode",
     "Terug naar de lijst": "Back to the list", "Product": "Product", "Merk": "Brand", "Inhoud": "Size", "bijv. 1 l of 500 g": "e.g. 1 l or 500 g", "Aantal": "Quantity",

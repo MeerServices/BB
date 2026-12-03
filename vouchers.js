@@ -25,6 +25,7 @@
     mail: IC('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/>'),
     cal: IC('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13v3l2 1"/>'),
     bell: IC('<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>'),
+    conv: IC('<path d="M4 8h13l-3-3M20 16H7l3 3"/>'),
     warn: IC('<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/>'),
   };
 
@@ -42,21 +43,23 @@
       one: "cadeaubon", many: "cadeaubonnen", Title: "Cadeaubon", months: 24, warnDays: 30,
       totalLabel: "Totale waarde", usedLabel: "Opgemaakt", usedFilter: "Opgemaakt", amountLabel: "Waarde (€)",
       shopLabel: "Winkel of uitgever", shopPh: "bijv. VVV, Bol, Intertoys", dateLabel: "Ontvangen op",
-      bonNr: false, pin: true, van: true, instructie: true,
+      bonNr: false, pin: true, van: true, instructie: true, other: "reserveringen",
       empty: "Nog geen cadeaubonnen. Tik op <b>Scannen</b> of <b>Typen</b> om je eerste cadeaubon toe te voegen.",
     },
     reserveringen: {
       key: "reserveringen", view: "reserveringen", detail: "redetail", p: "re", fotoPrefix: "res",
       one: "reservering", many: "reserveringen", Title: "Reservering", months: 0, warnDays: 3,
-      totalLabel: "Aanbetaald", usedLabel: "Afgerond", usedFilter: "Afgerond", expiredLabel: "Voorbij", amountLabel: "Aanbetaald (€)",
+      totalLabel: "Aanbetaald", usedLabel: "Afgehandeld", usedFilter: "Afgehandeld", expiredLabel: "Voorbij", amountLabel: "Aanbetaald (€)",
       shopLabel: "Waar", shopPh: "bijv. restaurant, hotel, theater", dateLabel: "Datum",
       bonNr: true, bonNrLabel: "Reserveringsnr.", pin: false, van: true, vanLabel: "Op naam van",
       instructie: true, instrLabel: "Bijzonderheden", instrPh: "Bijv. adres, dieetwensen, annuleren kan tot 24 uur vooraf",
-      res: true, calLabel: "In agenda zetten",
+      res: true, calLabel: "In agenda zetten", other: "cadeau",
       empty: "Nog geen reserveringen. Tik op <b>Typen</b>, of scan de bevestiging of het ticket.",
     },
   };
   const lb = (K, k, d) => t(K[k] || d);
+  // Redenen om een reservering af te handelen. "Anders" vraagt om een toelichting.
+  const REDENEN = ["Uitgevoerd", "Geannuleerd", "Vervallen", "Ziekte", "Anders"];
   // Tekst voor de waarschuwing: wat verloopt (of eraan komt) binnen een paar dagen.
   const soonText = (K, n) => K.res
     ? (n === 1 ? t("1 reservering binnen {d} dagen.", { d: K.warnDays }) : t("{n} reserveringen binnen {d} dagen.", { n, d: K.warnDays }))
@@ -87,6 +90,31 @@
     if (rn) out.resNr = rn[1];
     const ph = text.match(/(?:\+31|0)[\s-]?\d{1,3}[\s-]?\d{3}[\s-]?\d{3,4}/); if (ph) out.contact = ph[0];
     return out;
+  }
+
+  // ---------- reden kiezen bij afhandelen van een reservering ----------
+  function askReason(s) {
+    let dlg = $("reasonDlg");
+    if (!dlg) {
+      dlg = document.createElement("dialog"); dlg.id = "reasonDlg"; dlg.className = "ask";
+      dlg.innerHTML = `<form method="dialog"><h3>${t("Reservering afhandelen")}</h3><p id="reasonSub"></p>
+        <div class="reasons">${REDENEN.map((r, i) => `<label class="check"><input type="radio" name="reden" value="${esc(r)}"${i === 0 ? " checked" : ""}><span>${esc(t(r))}</span></label>`).join("")}</div>
+        <label>${t("Toelichting")}<input id="reasonTxt" autocomplete="off" placeholder="${esc(t("Bijv. verplaatst naar een andere datum"))}"></label>
+        <div id="reasonMsg" class="msg err" hidden></div>
+        <div class="btns"><button class="btn" value="no">${t("Annuleren")}</button><button class="btn primary" value="yes" id="reasonOk">${t("Afhandelen")}</button></div></form>`;
+      document.body.appendChild(dlg);
+      $("reasonOk").addEventListener("click", (e) => {
+        const r = dlg.querySelector('input[name="reden"]:checked');
+        if (r && r.value === "Anders" && !$("reasonTxt").value.trim()) { e.preventDefault(); show($("reasonMsg"), t("Vul bij Anders een toelichting in."), true); $("reasonTxt").focus(); }
+      });
+    }
+    $("reasonSub").textContent = [s.winkel, s.datum ? I.date(s.datum) : ""].filter(Boolean).join(" · ");
+    dlg.querySelectorAll('input[name="reden"]').forEach((x, i) => (x.checked = i === 0)); $("reasonTxt").value = ""; show($("reasonMsg"), "");
+    return new Promise((res) => {
+      const done = () => { const r = dlg.querySelector('input[name="reden"]:checked'); res(dlg.returnValue === "yes" && r ? { reden: r.value, tekst: $("reasonTxt").value.trim() } : null); };
+      if (!dlg.showModal) { const ok = window.confirm(t("Reservering afhandelen") + "?"); res(ok ? { reden: REDENEN[0], tekst: "" } : null); return; }
+      dlg.returnValue = ""; dlg.addEventListener("close", done, { once: true }); dlg.showModal();
+    });
   }
 
   // ---------- module per soort ----------
@@ -158,7 +186,9 @@
         <div class="hint" id="${id("dInfo")}"></div>
       </div>
       <div class="slip" id="${id("dFields")}"></div>
-      <label class="check"><input type="checkbox" id="${id("dUsed")}"><span>${t(K.usedLabel)} <small id="${id("dUsedOn")}"></small></span></label>
+      ${K.res ? `<div class="done-box" id="${id("dDoneBox")}"><div id="${id("dDoneTxt")}" class="done-txt"></div>
+        <div class="btns"><button class="btn primary" id="${id("dDone")}" type="button">${ICONS.save}${t("Afhandelen")}</button><button class="btn" id="${id("dReopen")}" type="button">${t("Weer openzetten")}</button></div></div>`
+      : `<label class="check"><input type="checkbox" id="${id("dUsed")}"><span>${t(K.usedLabel)} <small id="${id("dUsedOn")}"></small></span></label>`}
       <div class="btns">
         <button class="btn primary" id="${id("dShare")}" type="button">${ICONS.share}${t("Delen")}</button>
         <a class="btn" id="${id("dWa")}" target="_blank" rel="noopener">${ICONS.wa}WhatsApp</a>
@@ -167,6 +197,7 @@
       <div class="btns">
         <button class="btn" id="${id("dEdit")}" type="button">${ICONS.edit}${t("Bewerken")}</button>
         <button class="btn" id="${id("dCal")}" type="button">${ICONS.cal}${lb(K, "calLabel", "Herinnering in agenda")}</button>
+        ${K.other ? `<button class="btn" id="${id("dConv")}" type="button">${ICONS.conv}${t("Omzetten naar {x}", { x: t(KINDS[K.other].one) })}</button>` : ""}
       </div>
       <img id="${id("dImg")}" class="detail-img" alt="" hidden>
       <div id="${id("dMsg")}" class="msg" hidden></div>
@@ -174,7 +205,7 @@
 
     // --- status ---
     function status(s) {
-      if (s.gebruikt) return { key: "gebruikt", label: t(K.usedLabel), cls: "used" };
+      if (s.gebruikt) return { key: "gebruikt", label: K.res && s.reden ? (s.reden === "Anders" && s.redenTekst ? s.redenTekst : t(s.reden)) : t(K.usedLabel), cls: "used" };
       if (s.geldigTot && daysUntil(s.geldigTot) < 0) return { key: "verlopen", label: lb(K, "expiredLabel", "Verlopen"), cls: "expired" };
       if (s.geldigTot && daysUntil(s.geldigTot) <= K.warnDays) {
         const d = daysUntil(s.geldigTot);
@@ -398,7 +429,8 @@
       if (s.contact) L.push(`${t("Contact")}: ${s.contact}`);
       if (s.instructie) L.push(`${lb(K, "instrLabel", "Instructie")}: ${s.instructie}`);
       if (s.memo) L.push(`${t("Memo")}: ${s.memo}`);
-      L.push(`${t("Status")}: ${status(s).label}`);
+      L.push(`${t("Status")}: ${status(s).label}${s.gebruikt && s.gebruiktOp ? " (" + I.date(s.gebruiktOp) + ")" : ""}`);
+      if (K.res && s.gebruikt && s.redenTekst && s.reden !== "Anders") L.push(`${t("Toelichting")}: ${s.redenTekst}`);
       return L.join("\n");
     }
     function openDetail(sid) {
@@ -419,7 +451,10 @@
       if (s.memo) rows.push([t("Memo"), s.memo]);
       el("dFields").hidden = !rows.length;
       el("dFields").innerHTML = rows.map(([k, v]) => `<div class="ln col"><span>${esc(k)}</span><span class="pre">${esc(v)}</span></div>`).join("");
-      el("dUsed").checked = !!s.gebruikt; el("dUsedOn").textContent = s.gebruikt && s.gebruiktOp ? t("op {d}", { d: I.date(s.gebruiktOp) }) : "";
+      if (K.res) {
+        el("dDoneTxt").innerHTML = s.gebruikt ? `<b>${esc(t("Afgehandeld"))}${s.gebruiktOp ? " " + esc(t("op {d}", { d: I.date(s.gebruiktOp) })) : ""}</b><br>${esc(t("Reden"))}: ${esc(s.reden === "Anders" ? s.redenTekst || t("Anders") : t(s.reden || "Anders"))}${s.redenTekst && s.reden !== "Anders" ? "<br>" + esc(s.redenTekst) : ""}` : "";
+        el("dDoneTxt").hidden = !s.gebruikt; el("dDone").hidden = !!s.gebruikt; el("dReopen").hidden = !s.gebruikt;
+      } else { el("dUsed").checked = !!s.gebruikt; el("dUsedOn").textContent = s.gebruikt && s.gebruiktOp ? t("op {d}", { d: I.date(s.gebruiktOp) }) : ""; }
       const text = shareText(s);
       el("dWa").href = "https://wa.me/?text=" + encodeURIComponent(text);
       el("dMail").href = "mailto:?subject=" + encodeURIComponent(`${t(K.Title)} ${s.winkel || ""} ${s.nummer || ""}`.trim()) + "&body=" + encodeURIComponent(text);
@@ -434,7 +469,34 @@
       const s = { ...st.current, ...patch, gewijzigd: new Date().toISOString() }; st.current = s;
       try { await store.put(s); await load(); openDetail(s.id); } catch (e) { show(el("dMsg"), t("Opslaan is mislukt."), true); }
     }
-    el("dUsed").addEventListener("change", (e) => update({ gebruikt: e.target.checked, gebruiktOp: e.target.checked ? BB.today() : "" }));
+    if (!K.res) el("dUsed").addEventListener("change", (e) => update({ gebruikt: e.target.checked, gebruiktOp: e.target.checked ? BB.today() : "" }));
+    else {
+      el("dDone").addEventListener("click", async () => { const r = await askReason(st.current); if (r) update({ gebruikt: true, gebruiktOp: BB.today(), reden: r.reden, redenTekst: r.tekst }); });
+      el("dReopen").addEventListener("click", () => update({ gebruikt: false, gebruiktOp: "", reden: "", redenTekst: "" }));
+    }
+    // Omzetten naar de andere soort (cadeaubon <-> reservering), bijvoorbeeld als hij in het verkeerde tabblad is ingevoerd.
+    if (K.other) el("dConv").addEventListener("click", async () => {
+      const s = st.current, O = window.BBV && window.BBV[K.other]; if (!s || !O) return;
+      if (!(await BB.ask(t("Deze {x} wordt een {y}. Vul daarna de gegevens aan.", { x: t(K.one), y: t(O.K.one) }), t("Ja, omzetten")))) return;
+      const notes = [t("Omgezet van {x} op {d}.", { x: t(K.one), d: I.date(BB.today()) })];
+      if (s.pin) notes.push(`${t("Pincode")}: ${s.pin}`);
+      if (s.van) notes.push(`${lb(K, "vanLabel", "Gekregen van")}: ${s.van}`);
+      if (s.bonNr && !O.K.bonNr) notes.push(`${lb(K, "bonNrLabel", "BonNr.")}: ${s.bonNr}`);
+      if (s.tijd) notes.push(`${t("Tijd")}: ${s.tijd}`);
+      if (s.personen) notes.push(`${t("Aantal personen")}: ${s.personen}`);
+      if (s.contact) notes.push(`${t("Contact")}: ${s.contact}`);
+      const datum = s.datum || BB.today();
+      const item = {
+        id: newId(), wie: s.wie, aangemaakt: s.aangemaakt || new Date().toISOString(), gewijzigd: new Date().toISOString(),
+        gebruikt: false, gebruiktOp: "", nummer: s.nummer || "", formaat: s.formaat || "", bedrag: s.bedrag ?? null, winkel: s.winkel || "",
+        datum, geldigTot: O.K.res ? datum : addMonths(datum, O.K.months), memo: [notes.join("\n"), s.memo].filter(Boolean).join("\n\n"),
+      };
+      if (O.K.instructie && s.instructie) item.instructie = s.instructie;
+      if (O.K.bonNr && s.bonNr) item.bonNr = s.bonNr;
+      if (s.foto) item.foto = s.foto; if (s.thumb) item.thumb = s.thumb;
+      try { await O.adopt(item); await store.del(s.id); await load(); O.edit(item.id); }
+      catch (e) { show(el("dMsg"), t("Omzetten is mislukt."), true); }
+    });
     el("dEdit").addEventListener("click", () => openForm({ item: st.current }));
     el("Back").addEventListener("click", () => BB.go(K.view));
     el("dDel").addEventListener("click", async () => {
@@ -480,6 +542,8 @@
     // --- voor export en import ---
     return {
       K, load, render, status, openItems, soonItems, fotoName,
+      async adopt(item) { await store.put(item); await load(); },
+      edit(sid) { const s = st.items.find((x) => x.id === sid); if (s) { BB.go(K.view); openForm({ item: s }); show(el("FormMsg"), t("Controleer de datum en vul de gegevens aan.")); } },
       all: () => store.all(),
       meta: (s) => { const { foto, ...rest } = s; return { ...rest, fotoBestand: fotoName(s) }; },
       async merge(list, getFoto) {
