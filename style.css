@@ -186,6 +186,10 @@ dialog.ask p{margin:0 0 16px;text-align:center;color:var(--muted)}
 dialog.ask .ask-ic{display:flex;justify-content:center;color:var(--danger)}
 dialog.ask .btns{display:flex;gap:8px}
 dialog.ask .btns .btn{flex:1}
+dialog.ask .reasons{display:grid;gap:6px;margin:0 0 12px}
+dialog.ask .reasons .check{padding:9px 12px;font-size:15px}
+dialog.ask label{margin-bottom:12px}
+.done-box .done-txt{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px;font-size:15px}
 .thanks-logo{display:flex;justify-content:center;margin:4px 0 2px}
 .thanks-h{text-align:center}
 nav button .lbl{font-size:10.5px;letter-spacing:-.15px}
