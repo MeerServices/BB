@@ -142,6 +142,27 @@
     "omgerekend van {p}": "converted from {p}", "Geen prijzen gevonden. Probeer een andere of preciezere naam.": "No prices found. Try a different or more precise name.",
     "Barcode {c}: product opzoeken…": "Barcode {c}: looking up product…", "Barcode {c} staat niet in Open Food Facts. Vul zelf de naam van het product in.": "Barcode {c} isn't in Open Food Facts. Please enter the product name yourself.",
     "{x} staat op de lijst.": "{x} is on the list.", "De camera kon niet worden gestart.": "The camera couldn't be started.", "BB mag de camera niet gebruiken. Sta de camera toe in je browser.": "BB isn't allowed to use the camera. Allow the camera in your browser.",
+    // prijzen (dagprijzen)
+    "Prijzen": "Prices", "Dagprijzen": "Daily prices", "Vernieuwen": "Refresh", "Stroom": "Electricity", "Tabel": "Table", "Dag": "Day", "Uur": "Hour", "Jaar": "Year",
+    "Gemiddelde prijzen in Nederland, inclusief belastingen en btw. Tik op een prijs voor het verloop.": "Average prices in the Netherlands, including taxes and VAT. Tap a price to see the trend.",
+    "per kWh, nu": "per kWh, now", "per m³, vandaag": "per m³, today", "per m³, {j}": "per m³, {j}", "per liter, {d}": "per liter, {d}",
+    "Benzine (Euro95)": "Gasoline (Euro95)", "Gasdag": "Gas day", "Per kWh": "Per kWh", "Per liter": "Per liter", "Per m³": "Per m³",
+    "Tarief {j}": "Rate {j}", "Verschil": "Difference", "Vastrecht {j}": "Fixed charge {j}", "vastrecht": "fixed charge",
+    "Laatst ({d})": "Latest ({d})", "Laagst ({d})": "Lowest ({d})", "Hoogst ({d})": "Highest ({d})", "Laagst ({u})": "Lowest ({u})", "Hoogst ({u})": "Highest ({u})",
+    "Gemiddeld {n} dagen": "Average {n} days", "Gemiddeld": "Average", "Nu ({u})": "Now ({u})", "Geen prijzen gevonden.": "No prices found.",
+    "Drinkwatertarief per jaar": "Drinking water rate per year", "Gasprijs per dag": "Gas price per day", "Stroomprijs per uur vandaag": "Electricity price per hour today", "Stroomprijs per uur morgen": "Electricity price per hour tomorrow",
+    "Evides drinkwatertarief per m³ per jaar, inclusief 9% btw, zonder belasting op leidingwater": "Evides drinking water rate per m³ per year, including 9% VAT, excluding tap water tax",
+    "Bron: Evides (tariefaankondigingen 2023–2027). Daarbovenop komt de belasting op leidingwater: € 0,476 per m³ in 2026. Water heeft een vast jaartarief, geen dag- of uurprijs. Andere waterbedrijven hebben andere tarieven.": "Source: Evides (rate announcements 2023–2027). Tap water tax comes on top: €0.476 per m³ in 2026. Water has a fixed yearly rate, no daily or hourly price. Other water companies have other rates.",
+    "{x}: gemiddelde pompprijs per liter in Nederland, per dag, inclusief accijns en btw": "{x}: average pump price per liter in the Netherlands, per day, including excise and VAT",
+    "Bron: CBS, gemiddelde pompprijzen motorbrandstoffen. Het CBS publiceert met een paar dagen vertraging; het oranje punt is de meest recente dag. Aan de snelweg is het vaak duurder, bij onbemande pompen goedkoper.": "Source: CBS (Statistics Netherlands), average pump prices. CBS publishes with a few days' delay; the orange dot is the latest day. Highway stations are often more expensive, unmanned stations cheaper.",
+    "Dagprijs per m³ (gasdag 06:00–06:00), inclusief energiebelasting, inkoopkosten en btw": "Daily price per m³ (gas day 06:00–06:00), including energy tax, purchase costs and VAT",
+    "Bron: EnergyZero (dynamische gasprijs). Met een vast contract betaal je je eigen vaste tarief.": "Source: EnergyZero (dynamic gas price). With a fixed contract you pay your own fixed rate.",
+    "Dynamische prijs per kWh, inclusief energiebelasting, inkoopkosten en btw": "Dynamic price per kWh, including energy tax, purchase costs and VAT",
+    "Bron: EnergyZero (EPEX day-ahead). De prijzen voor morgen komen elke dag rond 13:00. Met een vast contract betaal je je eigen vaste tarief.": "Source: EnergyZero (EPEX day-ahead). Tomorrow's prices arrive every day around 1 PM. With a fixed contract you pay your own fixed rate.",
+    "De brandstofprijzen konden niet worden opgehaald. Probeer het later opnieuw.": "Fuel prices couldn't be loaded. Please try again later.",
+    "De gasprijzen konden niet worden opgehaald. Probeer het later opnieuw.": "Gas prices couldn't be loaded. Please try again later.",
+    "De stroomprijzen konden niet worden opgehaald. Probeer het later opnieuw.": "Electricity prices couldn't be loaded. Please try again later.",
+    "De prijzen voor morgen komen elke dag rond 13:00 beschikbaar.": "Tomorrow's prices become available every day around 1 PM.", "Nog geen prijzen voor vandaag.": "No prices for today yet.",
   };
   // Teksten met getallen of namen erin.
   const PATTERNS = [

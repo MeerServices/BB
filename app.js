@@ -1,7 +1,7 @@
 /* Bonnenbak — kassabonnen fotograferen, bewaren (IndexedDB op dit apparaat) en delen. */
 (() => {
   "use strict";
-  const VERSION = "2.7";
+  const VERSION = "2.8";
   document.getElementById("appVer").textContent = "v" + VERSION;
   const $ = (id) => document.getElementById(id);
   const state = { bonnen: [], lijsten: { gebruikers: [], per: {} }, user: "", alle: false, photo: null, current: null, urls: [] };
@@ -65,7 +65,7 @@
   }
 
   // ---------- views ----------
-  const VIEWS = ["info", "kies", "nieuw", "bonnen", "statiegeld", "cadeau", "reserveringen", "winkel", "lijsten", "detail", "sgdetail", "cadetail", "redetail", "wkdetail"];
+  const VIEWS = ["info", "kies", "nieuw", "bonnen", "statiegeld", "cadeau", "reserveringen", "winkel", "prijzen", "lijsten", "detail", "sgdetail", "cadetail", "redetail", "wkdetail"];
   const PARENT = { detail: "bonnen", nieuw: "bonnen", sgdetail: "statiegeld", cadetail: "cadeau", redetail: "reserveringen", wkdetail: "winkel" };
   // "Weet u het zeker?" voordat er iets verwijderd wordt.
   function ask(text, yes) {
